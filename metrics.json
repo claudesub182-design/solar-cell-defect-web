@@ -1,0 +1,90 @@
+{
+  "test_images": 2289,
+  "device": "cpu",
+  "min_pixels": [
+    50,
+    100
+  ],
+  "positives": {
+    "cracked": 918,
+    "contact_defect": 1984
+  },
+  "model_a": {
+    "parameters_millions": 11.2,
+    "size_mb": 44.8,
+    "inference_ms": 44.4,
+    "cracked": {
+      "accuracy": 0.9235474006116208,
+      "balanced_accuracy": 0.9172816464295419,
+      "precision": 0.9207248018120046,
+      "recall": 0.8856209150326797,
+      "f1": 0.9028317601332592
+    },
+    "contact_defect": {
+      "accuracy": 0.8405417212756662,
+      "balanced_accuracy": 0.8539083157059757,
+      "precision": 0.9770182675309369,
+      "recall": 0.8356854838709677,
+      "f1": 0.9008421624558544
+    }
+  },
+  "model_b": {
+    "parameters_millions": 42.0,
+    "size_mb": 336.4,
+    "inference_ms": 689.0,
+    "cracked": {
+      "accuracy": 0.8986456968108344,
+      "balanced_accuracy": 0.8937944251369403,
+      "precision": 0.8769230769230769,
+      "recall": 0.869281045751634,
+      "f1": 0.8730853391684902
+    },
+    "contact_defect": {
+      "accuracy": 0.7693315858453473,
+      "balanced_accuracy": 0.7684351864093073,
+      "precision": 0.9555694618272841,
+      "recall": 0.7696572580645161,
+      "f1": 0.8525963149078728
+    }
+  },
+  "model_c": {
+    "name": "MobileNetV3",
+    "parameters_millions": 4.2,
+    "size_mb": 17.0,
+    "inference_ms": 18.4,
+    "cracked": {
+      "accuracy": 0.9051987767584098,
+      "balanced_accuracy": 0.9062835199725404,
+      "precision": 0.8602261048304214,
+      "recall": 0.9117647058823529,
+      "f1": 0.8852459016393442
+    },
+    "contact_defect": {
+      "accuracy": 0.8641328090869376,
+      "balanced_accuracy": 0.8453199365415125,
+      "precision": 0.9691531127313516,
+      "recall": 0.8709677419354839,
+      "f1": 0.9174409344305814
+    }
+  },
+  "model_d": {
+    "name": "EfficientNet-B0",
+    "parameters_millions": 4.0,
+    "size_mb": 16.3,
+    "inference_ms": 27.4,
+    "cracked": {
+      "accuracy": 0.9209261686325907,
+      "balanced_accuracy": 0.9172530427196408,
+      "precision": 0.9036144578313253,
+      "recall": 0.8986928104575164,
+      "f1": 0.9011469142545058
+    },
+    "contact_defect": {
+      "accuracy": 0.8706858890345129,
+      "balanced_accuracy": 0.8296775846113168,
+      "precision": 0.9622124863088719,
+      "recall": 0.8855846774193549,
+      "f1": 0.9223097112860892
+    }
+  }
+}
