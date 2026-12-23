@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client@1.10.0/dist/index.min.js";
+import { predictInBrowser } from "./browser.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -101,6 +101,12 @@ function resultCard(model, r) {
     <span>${r.inference_ms.toFixed(0)} ms</span></div>`);
 }
 
+async function predictOnServer(file) {
+  const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client@1.10.0/dist/index.min.js");
+  const client = await Client.connect($("api").value.trim());
+  return (await client.predict("/predict", { image: handle_file(file) })).data[0];
+}
+
 function status(message, error = false) {
   $("status").textContent = message;
   $("status").className = error ? "error" : "";
@@ -120,14 +126,24 @@ async function analyse(file, truth) {
   try {
     const map = await texture(url);
     panels.forEach((panel) => setMap(panel.cell, map));
-    const client = await Client.connect($("api").value.trim());
-    const result = (await client.predict("/predict", { image: handle_file(file) })).data[0];
-    $("cards").innerHTML = panels.map((panel) => resultCard(panel, result[panel.key])).join("");
-    setMap(overlay, await texture(result.model_b.overlay));
-    overlay.visible = true;
-    status("Done. Drag to rotate, scroll to zoom, hover for details.");
+    let result;
+    try {
+      result = await predictOnServer(file);
+    } catch {
+      status("No server, so running in your browser. The first image downloads 39 MB...");
+      result = await predictInBrowser(file);
+    }
+    $("cards").innerHTML = panels.map((panel) => result[panel.key]
+      ? resultCard(panel, result[panel.key])
+      : card(panel, "<p>Not available here: this model is too large for the browser and needs the server.</p>")).join("");
+    if (result.model_b) {
+      setMap(overlay, await texture(result.model_b.overlay));
+      overlay.visible = true;
+    }
+    status(result.model_b ? "Done. Drag to rotate, scroll to zoom, hover for details."
+      : "Done. Models A, C and D ran in your browser; model B needs the server.");
   } catch (error) {
-    status(`Could not get a result: ${error.message ?? "the API is not reachable"}. Is app.py running?`, true);
+    status(`Could not get a result: ${error.message ?? error}`, true);
   } finally {
     URL.revokeObjectURL(url);
     $("loading").hidden = true;
